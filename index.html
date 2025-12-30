@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Airport Runway Scheduling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Airport Runway Scheduling</h1>
+    <p>Design and Analysis of Algorithms – Greedy Algorithm</p>
+</header>
+
+<section class="card">
+    <h2>Problem Statement</h2>
+    <p>
+        Airports have limited runways and multiple flights request landing or takeoff during specific
+        time intervals. If two flights overlap on the same runway, it leads to delays and safety issues.
+        The objective is to schedule the maximum number of non-overlapping flights.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Need for Algorithmic Solution</h2>
+    <ul>
+        <li>Manual scheduling causes conflicts</li>
+        <li>Checking all combinations is inefficient</li>
+        <li>Algorithm ensures optimal and fast scheduling</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Users / Stakeholders</h2>
+    <ul>
+        <li><b>Air Traffic Controllers (ATC)</b>: Manage runway assignments safely</li>
+        <li><b>Airport Operations Team</b>: Coordinates arrivals and departures</li>
+        <li><b>Airlines / Pilots</b>: Need predictable schedules for flights</li>
+        <li><b>Passengers</b>: Benefit from reduced delays</li>
+        <li><b>Airport Management</b>: Monitors runway utilization and efficiency</li>
+        <li><b>Regulatory Authorities</b>: Ensure compliance with aviation safety regulations</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Solution Approach</h2>
+    <p>
+        We use the <b>Greedy Algorithm (Activity Selection / Interval Scheduling)</b> which selects
+        flights based on earliest finishing time to maximize runway utilization.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Detailed Algorithm Explanation</h2>
+    <ol>
+        <li><b>Sorting:</b> Sort flights by ending times ascending.</li>
+        <li><b>Selection:</b> Select earliest finishing flight first.</li>
+        <li><b>Check overlap:</b> Include flight if start ≥ last selected flight end.</li>
+        <li><b>Repeat:</b> Continue until all flights are considered.</li>
+        <li><b>Result:</b> Maximize number of non-overlapping flights.</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>Why Greedy Algorithm?</h2>
+    <ul>
+        <li>Always selects earliest finishing flight</li>
+        <li>Guaranteed optimal number of flights</li>
+        <li>Time complexity: <b>O(n log n)</b></li>
+        <li>Fast and practical for real-world scheduling</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Algorithm: Airport Runway Scheduling</h2>
+    <ol>
+        <li>Sort all flights by ending time</li>
+        <li>Select first flight</li>
+        <li>lastEnd = end of first flight</li>
+        <li>For remaining flights: if start ≥ lastEnd, select flight and update lastEnd</li>
+        <li>Output selected flights</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>Pseudocode</h2>
+<pre>
+ActivitySelection(start[], end[], n)
+{
+    sort activities by end time
+    select first activity
+    lastEnd = end[0]
+
+    for i = 1 to n-1
+        if start[i] >= lastEnd
+            select activity i
+            lastEnd = end[i]
+}
+</pre>
+</section>
+
+<section class="card">
+    <h2>C++ Implementation</h2>
+<pre>
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Flight { string id; int start; int end; };
+
+bool compareFlights(Flight a, Flight b) { return a.end &lt; b.end; }
+
+void runwayScheduling(Flight flights[], int n) {
+    sort(flights, flights + n, compareFlights);
+    int lastEnd = -1, count = 0;
+    cout &lt;&lt; "Scheduled Flights:\n";
+    for (int i = 0; i &lt; n; i++) {
+        if (flights[i].start &gt;= lastEnd) {
+            cout &lt;&lt; flights[i].id &lt;&lt; " (" &lt;&lt; flights[i].start &lt;&lt; " - " &lt;&lt; flights[i].end &lt;&lt; ")\n";
+            lastEnd = flights[i].end;
+            count++;
+        }
+    }
+    cout &lt;&lt; "Total flights scheduled: " &lt;&lt; count;
+}
+</pre>
+</section>
+
+<div class="center">
+    <a href="scheduler.html" class="btn">▶ Implement Algorithm</a>
+</div>
+
+<footer>
+    <p>DAA Project – Airport Runway Scheduling</p>
+    <p>Team:<br>Ritesh Banagar<br>Sanjay M<br>Vivek Gudi<br>Guru Ladwa</p>
+</footer>
+
+</body>
+</html>
+
+
+
